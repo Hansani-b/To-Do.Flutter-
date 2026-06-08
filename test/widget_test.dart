@@ -16,11 +16,16 @@ void main() {
     await tester.pumpWidget(const MyApp());
 
     expect(find.text('To-Do List'), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('No tasks yet'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'Buy milk');
-    await tester.tap(find.text('Add'));
+    final quickAdd = find.byWidgetPredicate((w) => w is TextField && w.decoration?.hintText == 'Quick add a new task');
+    await tester.enterText(quickAdd, 'Buy milk');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Add'));
+    await tester.pumpAndSettle();
+
+    final dialogField = find.byWidgetPredicate((w) => w is TextField && w.decoration?.hintText == 'Task name');
+    await tester.enterText(dialogField, 'Buy milk');
+    await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('No tasks yet'), findsNothing);
