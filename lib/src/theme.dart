@@ -5,7 +5,7 @@ const Color kSecondary = Color(0xFF1E293B); // Navy
 const Color kAccent = Color(0xFFF97316); // Orange
 const Color kBackground = Color(0xFFF8FAFC);
 
-ThemeData buildMomentumTheme() {
+ThemeData buildDailyPlannerTheme() {
   return ThemeData(
     useMaterial3: true,
 

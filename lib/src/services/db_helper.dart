@@ -10,7 +10,7 @@ class DBHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('momentum.db');
+    _database = await _initDB('daily_planner.db');
     return _database!;
   }
 

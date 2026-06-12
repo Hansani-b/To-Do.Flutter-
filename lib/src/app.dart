@@ -4,15 +4,15 @@ import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/dashboard_screen.dart';
 
-class MomentumApp extends StatelessWidget {
-  const MomentumApp({super.key});
+class DailyPlannerApp extends StatelessWidget {
+  const DailyPlannerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Momentum',
+      title: 'Daily Planner',
       debugShowCheckedModeBanner: false,
-      theme: buildMomentumTheme(),
+      theme: buildDailyPlannerTheme(),
       initialRoute: '/',
       routes: {
         '/': (c) => const LoginScreen(),

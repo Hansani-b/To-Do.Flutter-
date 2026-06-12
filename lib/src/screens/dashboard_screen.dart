@@ -101,7 +101,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   _buildHeader(context),
                   const SizedBox(height: 18),
-                  Wrap(spacing: 18, runSpacing: 18, children: [_momentumCard(context), _goalsCard(context), _taskSummaryCard(context)]),
+                  Wrap(spacing: 18, runSpacing: 18, children: [_dailyCard(context), _goalsCard(context), _taskSummaryCard(context)]),
                   const SizedBox(height: 18),
                   _focusZones(),
                   const SizedBox(height: 18),
@@ -123,20 +123,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Welcome back, ${username.isEmpty ? 'Guest' : username}', style: Theme.of(context).textTheme.headlineSmall), const SizedBox(height: 4), Text('Here’s your momentum for today', style: Theme.of(context).textTheme.bodyMedium)]),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Welcome back, ${username.isEmpty ? 'Guest' : username}', style: Theme.of(context).textTheme.headlineSmall), const SizedBox(height: 4), Text('Here’s your daily plan', style: Theme.of(context).textTheme.bodyMedium)]),
         Row(children: [IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)), CircleAvatar(child: Text(username.isNotEmpty ? username[0].toUpperCase() : '?'))])
       ],
     );
   }
 
-  Widget _momentumCard(BuildContext context) {
+  Widget _dailyCard(BuildContext context) {
     return SizedBox(
       width: 360,
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(18.0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Daily Momentum', style: Theme.of(context).textTheme.titleMedium),
+            Text('Daily Planner', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
             Row(children: [
               CircleAvatar(radius: 36, backgroundColor: kPrimary, child: const Icon(Icons.show_chart, color: Colors.white, size: 32)),

@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Center(
-              child: Text('Momentum', style: Theme.of(context).textTheme.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+              child: Text('Daily Planner', style: Theme.of(context).textTheme.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
             ),
           ),
           const SizedBox(height: 16),
@@ -111,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 Container(width: 48, height: 48, decoration: BoxDecoration(color: kPrimary, borderRadius: BorderRadius.circular(12))),
                 const SizedBox(width: 12),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Momentum', style: Theme.of(context).textTheme.titleLarge), Text('Your productivity dashboard')])
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Daily Planner', style: Theme.of(context).textTheme.titleLarge), Text('Your productivity dashboard')])
               ],
             ),
             const SizedBox(height: 18),
