@@ -1,5 +1,4 @@
 import 'db_helper.dart';
-import 'package:sqflite/sqflite.dart';
 import '../models/task.dart';
 
 class TaskService {
@@ -8,7 +7,17 @@ class TaskService {
   Future<List<TaskModel>> getTasksForUser(int userId) async {
     final db = await dbHelper.database;
     final res = await db.query('tasks', where: 'userId = ?', whereArgs: [userId], orderBy: 'id DESC');
-    return res.map((r) => TaskModel.fromMap(r)).toList();
+    try {
+      // debug: log raw rows to help diagnose missing tasks on web
+      // ignore: avoid_print
+      print('TaskService.getTasksForUser raw rows: $res');
+    } catch (_) {}
+    final List<TaskModel> list = [];
+    for (final item in (res as List)) {
+      final Map<String, dynamic> m = Map<String, dynamic>.from(item as Map);
+      list.add(TaskModel.fromMap(m));
+    }
+    return list;
   }
 
   Future<TaskModel> createTask(TaskModel t) async {

@@ -103,9 +103,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   const SizedBox(height: 18),
                   Wrap(spacing: 18, runSpacing: 18, children: [_dailyCard(context), _goalsCard(context), _taskSummaryCard(context)]),
                   const SizedBox(height: 18),
-                  _focusZones(),
-                  const SizedBox(height: 18),
                   _todaysTasks(context),
+                  const SizedBox(height: 18),
+                  _focusZones(),
                   const SizedBox(height: 18),
                   _heatmapAndBadges(),
                   const SizedBox(height: 18),
@@ -213,13 +213,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text("Today's Tasks", style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
-          if (tasks.isEmpty) const Padding(padding: EdgeInsets.all(8.0), child: Text('No tasks yet - use the + button to add')),
-          ...tasks.map((t) => ListTile(
-                leading: Checkbox(value: t.completed == 1, onChanged: (_) => _toggleComplete(t)),
-                title: Text(t.title),
-                subtitle: Text(t.zone),
-                trailing: Row(mainAxisSize: MainAxisSize.min, children: [Text(t.priority), IconButton(icon: const Icon(Icons.edit), onPressed: () => _addOrEditTask(edit: t)), IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => _deleteTask(t))]),
-              )),
+          if (tasks.isEmpty)
+            const Padding(padding: EdgeInsets.all(8.0), child: Text('No tasks available')),
+          if (tasks.isNotEmpty)
+            Column(
+              children: tasks.map((t) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6.0),
+                  child: Card(
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: ListTile(
+                      leading: Checkbox(value: t.completed == 1, onChanged: (_) => _toggleComplete(t)),
+                      title: Text(t.title, style: Theme.of(context).textTheme.titleMedium),
+                      subtitle: Row(children: [
+                        Chip(label: Text(t.priority), visualDensity: VisualDensity.compact),
+                        const SizedBox(width: 8),
+                        Chip(label: Text(t.completed == 1 ? 'Completed' : 'Pending'), visualDensity: VisualDensity.compact)
+                      ]),
+                      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                        IconButton(icon: const Icon(Icons.edit), onPressed: () => _addOrEditTask(edit: t)),
+                        IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => _deleteTask(t)),
+                      ]),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
         ]),
       ),
     );

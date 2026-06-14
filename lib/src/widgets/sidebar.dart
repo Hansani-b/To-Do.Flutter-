@@ -7,7 +7,7 @@ class SidebarNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white.withValues(alpha: 0.03),
+      color: Colors.white.withOpacity(0.03),
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(padding: const EdgeInsets.all(12.0), child: Row(children: [Container(width: 44, height: 44, decoration: BoxDecoration(color: kPrimary, borderRadius: BorderRadius.circular(10))), const SizedBox(width: 12), Text('Daily Planner', style: Theme.of(context).textTheme.titleLarge)])),

@@ -1,5 +1,4 @@
 import 'db_helper.dart';
-import 'package:sqflite/sqflite.dart';
 import '../models/user.dart';
 
 class AuthService {
@@ -10,8 +9,8 @@ class AuthService {
     try {
       final id = await db.insert('users', {'username': username, 'password': password});
       return UserModel(id: id, username: username, password: password);
-    } on DatabaseException catch (e) {
-      // unique constraint fail
+    } catch (e) {
+      // unique constraint or other issues
       return null;
     }
   }

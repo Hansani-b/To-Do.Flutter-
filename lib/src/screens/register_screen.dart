@@ -25,10 +25,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final username = _user.text.trim();
     final password = _pass.text;
     if (username.isEmpty || password.length < 4) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter valid username and password (min 4 chars)')));
       return;
     }
     final u = await _auth.register(username, password);
+    if (!mounted) return;
     if (u == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Username already exists')));
       return;

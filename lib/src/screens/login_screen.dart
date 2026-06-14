@@ -26,10 +26,12 @@ class _LoginScreenState extends State<LoginScreen> {
     final username = _username.text.trim();
     final password = _password.text;
     if (username.isEmpty || password.isEmpty) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter username and password')));
       return;
     }
     final user = await _auth.login(username, password);
+    if (!mounted) return;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invalid username or password')));
       return;
